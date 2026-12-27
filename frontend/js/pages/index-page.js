@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const earlyPayoffBenefit = document.querySelector("[data-early-payoff-benefit]");
   const earlyTotalPayoff = document.querySelector("[data-early-total-payoff]");
   const earlyRepayButton = document.querySelector("[data-early-repay-button]");
-  const offerAmountValue = document.querySelector(".offer-amount");
+  const offerAmountInput = document.querySelector("[data-offer-amount-input]");
   const offerSlider = document.querySelector("[data-offer-slider]");
   const offerInstallmentValue = document.querySelector("[data-offer-installment]");
   const offerRateCaption = document.querySelector("[data-offer-rate-caption]");
@@ -109,13 +109,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function formatOfferCurrency(value) {
     return `UGX ${Number(value || 0).toLocaleString("en-UG", { maximumFractionDigits: 0 })}`;
-  }
-
-  function formatOfferAmountLabel(value) {
-    if (Number(value) >= promoOffer.maxAmount) {
-      return `${formatOfferCurrency(promoOffer.maxAmount)}+`;
-    }
-    return formatOfferCurrency(value);
   }
 
   function escapeHtml(value) {
@@ -506,9 +499,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     return Math.min(Math.max(value, min), max);
   }
 
-  function getPromoOfferState() {
+  function getPromoOfferState(amountValue) {
     const { minAmount, maxAmount, minRatePercent, maxRatePercent, termMonths } = promoOffer;
-    const currentAmount = clamp(Number(offerSlider?.value || maxAmount), minAmount, maxAmount);
+    const selectedAmount = amountValue ?? offerAmountInput?.value ?? offerSlider?.value ?? maxAmount;
+    const currentAmount = clamp(Number(selectedAmount), minAmount, maxAmount);
     const ratio = (currentAmount - minAmount) / Math.max(maxAmount - minAmount, 1);
     const ratePercent = Math.round((maxRatePercent - ratio * (maxRatePercent - minRatePercent)) * 10) / 10;
     return {
@@ -518,14 +512,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
   }
 
-  function renderPromoOffer() {
-    const { amount, ratePercent, termMonths } = getPromoOfferState();
+  function renderPromoOffer(amountValue) {
+    const { amount, ratePercent, termMonths } = getPromoOfferState(amountValue);
     const monthlyPrincipal = amount / Math.max(termMonths, 1);
     const monthlyInterest = (amount * ratePercent) / 100;
     const monthlyInstallment = Math.round(monthlyPrincipal + monthlyInterest);
 
-    if (offerAmountValue) {
-      offerAmountValue.textContent = formatOfferAmountLabel(amount);
+    if (offerAmountInput) {
+      offerAmountInput.value = String(amount);
+    }
+    if (offerSlider) {
+      offerSlider.value = String(amount);
     }
     if (offerInstallmentValue) {
       offerInstallmentValue.textContent = formatOfferCurrency(monthlyInstallment);
@@ -1692,7 +1689,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     persistLoanDraft();
     setActiveView("get-loan");
   });
-  offerSlider?.addEventListener("input", renderPromoOffer);
+  offerSlider?.addEventListener("input", () => renderPromoOffer(offerSlider.value));
+  offerAmountInput?.addEventListener("change", () => renderPromoOffer(offerAmountInput.value));
   document.querySelector(".refresh-btn")?.addEventListener("click", () => loadDashboard(true));
   document.querySelectorAll('[data-loans-action="view-all"]').forEach((button) => button.addEventListener("click", () => {
     if (!isAuthenticated()) {
@@ -2163,7 +2161,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     persistLoanDraft();
   });
   prioritizeDistrictOptions();
-  renderPromoOffer();
+  renderPromoOffer(offerSlider?.value || offerAmountInput?.value);
   restoreLoanDraft();
   updateLoanApplicationRules();
 

@@ -518,6 +518,22 @@ select {
   }
 }
 .offer-amount {
+  width: 9ch;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.1rem 0.2rem;
+  background: transparent;
+  text-align: right;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+.offer-amount-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   font-size: 2.7rem;
   font-weight: 800;
   margin: 0.08rem 0 0.2rem;
@@ -525,6 +541,15 @@ select {
   line-height: 1;
   letter-spacing: -0.04em;
   animation: bounce-text 0.6s ease-out 0.3s backwards;
+}
+.offer-amount-currency {
+  font-size: 0.72em;
+  letter-spacing: -0.02em;
+}
+.offer-amount:focus-visible {
+  border-color: #0d8b63;
+  background: #fff;
+  outline: 2px solid rgba(13, 139, 99, 0.2);
 }
 .offer-slider-wrap {
   display: flex;
@@ -574,8 +599,8 @@ select {
   border-radius: 999px;
 }
 .offer-rate-old {
-  color: #a93434;
-  background: rgba(190, 63, 63, 0.12);
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.12);
   text-decoration: line-through;
 }
 .offer-rate-new {
@@ -823,7 +848,7 @@ select {
     max-width: 100%;
     min-height: 308px;
   }
-.offer-amount {
+.offer-amount-field {
     font-size: 2rem;
     margin: 0.08rem 0 0.2rem;
   }

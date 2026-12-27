@@ -185,7 +185,20 @@
                       <span class="offer-label">Exclusive Offer</span>
                       <span class="pulse-badge">LIVE</span>
                     </div>
-                    <div class="offer-amount">UGX 5,000,000</div>
+                    <label class="offer-amount-field" for="offer-amount-input">
+                      <span class="offer-amount-currency">UGX</span>
+                      <input
+                        id="offer-amount-input"
+                        class="offer-amount"
+                        data-offer-amount-input
+                        type="number"
+                        min="100000"
+                        max="5000000"
+                        step="10000"
+                        value="5000000"
+                        inputmode="numeric"
+                        aria-label="Loan offer amount in Ugandan shillings">
+                    </label>
                     <div class="offer-slider-wrap">
                       <input
                         type="range"
