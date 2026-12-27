@@ -791,7 +791,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     form.elements.maxLoanAmount.value = settingsMap.maxLoanAmount || "";
     form.elements.dailyApprovalLimit.value = settingsMap.dailyApprovalLimit || "";
-    form.elements.defaultInterestRate.value = settingsMap.defaultInterestRate || 17;
+    form.elements.defaultInterestRate.value = settingsMap.defaultInterestRate || 20;
     form.elements.supportNotice.value = settingsMap.supportNotice || "";
   }
 
@@ -1213,7 +1213,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await window.CraneApi.updateSettings({
       maxLoanAmount: Number(form.elements.maxLoanAmount.value || 0),
       dailyApprovalLimit: Number(form.elements.dailyApprovalLimit.value || 0),
-      defaultInterestRate: Number(form.elements.defaultInterestRate.value || 17),
+      defaultInterestRate: Number(form.elements.defaultInterestRate.value || 20),
       supportNotice: form.elements.supportNotice.value.trim()
     });
 

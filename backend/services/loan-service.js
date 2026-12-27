@@ -16,7 +16,7 @@ const eligibilityDateFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",
   timeZone: "UTC"
 });
-const DEFAULT_INTEREST_RATE = 17;
+const DEFAULT_INTEREST_RATE = 20;
 
 function addDays(dateValue, days) {
   const date = new Date(dateValue);

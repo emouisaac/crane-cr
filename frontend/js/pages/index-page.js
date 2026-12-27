@@ -80,12 +80,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const completedLoanStatuses = new Set(["closed"]);
   const reapplicationDateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
   const defaultLoanHelpText = "Status will be updated once admin review begins.";
-  const defaultLoanInterestRate = 17;
+  const defaultLoanInterestRate = 20;
   const promoOffer = {
     minAmount: 100000,
     maxAmount: 5000000,
-    minRatePercent: 9,
-    maxRatePercent: 17,
+    minRatePercent: 15,
+    maxRatePercent: 20,
     termMonths: 12
   };
   const popularDistricts = [
