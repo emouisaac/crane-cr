@@ -68,7 +68,7 @@ const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   isProduction: (process.env.NODE_ENV || "development") === "production",
   port: asInt(process.env.PORT, 3000),
-  appOrigin: normalizeOrigin(process.env.APP_ORIGIN, "http://localhost:3000"),
+  appOrigin: normalizeOrigin(process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL, "http://localhost:3000"),
   databaseUrl: requireValue("DATABASE_URL"),
   databaseSsl: asBool(process.env.DATABASE_SSL, false),
   jwtAccessSecret: requireValue("JWT_ACCESS_SECRET"),

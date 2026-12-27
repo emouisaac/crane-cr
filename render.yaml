@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: crane-credit-platform
+    runtime: node
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/public/health
+    disk:
+      name: crane-storage
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_SSL
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crane-credit-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SUPER_ADMIN_USERNAME
+        sync: false
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_NAME
+        value: Crane Credit Super Admin
+      - key: STORAGE_ROOT
+        value: /var/data
+      - key: UPLOAD_ROOT
+        value: /var/data/uploads
+      - key: BACKUP_ROOT
+        value: /var/data/backups
+
+databases:
+  - name: crane-credit-db
+    plan: 0.1c-256mb
+    region: frankfurt
+    diskSizeGB: 1

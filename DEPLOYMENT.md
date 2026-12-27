@@ -2,17 +2,15 @@
 
 ## Render
 
-1. Create a PostgreSQL service.
-2. Create a web service from this repo.
-3. Set `DATABASE_URL` from the Render PostgreSQL connection string.
-4. Add a persistent disk mounted to `backend/storage`.
-5. Set start command:
+This repository includes a Render Blueprint in `render.yaml`. In Render, create a Blueprint from this repository and select the `main` branch. The Blueprint creates the Node web service, PostgreSQL database, and persistent storage volume. It runs migrations before starting the app and generates both JWT secrets.
 
-```bash
-npm run migrate && npm start
-```
+During Blueprint creation, provide `SUPER_ADMIN_USERNAME`, `SUPER_ADMIN_PASSWORD`, and `SUPER_ADMIN_EMAIL` in Render's secret prompt. Do not put these values in Git.
 
-6. Set environment variables from `.env.example`.
+The deployed app is full stack and serves its own frontend and API from one origin, which the session cookie setup requires. Use the Render service URL for the app after deployment. GitHub Pages cannot host the API or the session flow; the existing `github.io` address can forward users to the Render app after that URL is known.
+
+After Render creates the service, copy its public `https://...onrender.com` URL into the `crane-app-url` meta tag in `index.html`, `login.html`, `admin-login.html`, `admin.html`, `super-admin-login.html`, and `super-admin.html`, then push that change. The small redirect script sends GitHub Pages visitors to the corresponding page on Render. The app uses its same-origin `/api` paths after the redirect.
+
+The Blueprint uses paid persistent compute and storage so account data and uploads survive deploys. Render shows the current charges before you create the Blueprint.
 
 ## Railway
 
