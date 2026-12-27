@@ -1742,6 +1742,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeSidebar();
     openContactModal();
   }));
+  document.querySelectorAll(".password-toggle[data-target]").forEach((button) => {
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      if (!input) return;
+
+      const shouldShow = input.type === "password";
+      input.type = shouldShow ? "text" : "password";
+      button.textContent = shouldShow ? "Hide" : "Show";
+      button.setAttribute("aria-pressed", String(shouldShow));
+    });
+  });
   modal?.querySelector(".modal-close")?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (event) => {
     if (event.target === modal) {
